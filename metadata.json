@@ -1,0 +1,6 @@
+{
+  "name": "喵喵钓鱼赛",
+  "description": "两只可爱小猫在梦幻池塘边进行90秒钓鱼对决的2D卡通矢量休闲游戏，支持单人练习、同屏双人与离线多标签联机。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

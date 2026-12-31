@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF2DA;
+  --color-water: #87D8F2;
+  --color-water-deep: #5BB9DA;
+  --color-grass: #73C99E;
+  --color-grass-deep: #54AB80;
+  --color-coral: #FF8D7F;
+  --color-coral-deep: #E56A5B;
+  --color-lemon: #FFC95C;
+  --color-lemon-deep: #E8A631;
+  --color-lavender: #BCA9F4;
+  --color-lavender-deep: #947BE0;
+  --color-ink: #594B4B;
+  --color-ink-soft: #7E6E6E;
+
+  --font-display: "ZCOOL KuaiLe", "Fredoka", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "Fredoka", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #FFF2DA;
+    color: #594B4B;
+    font-family: var(--font-body);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-num {
+  font-family: "Fredoka", "Noto Sans SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.toon-panel {
+  background-color: #FFF9EE;
+  border: 3px solid #594B4B;
+  box-shadow: 0 5px 0 #594B4B;
+}
+
+.toon-panel-sm {
+  background-color: #FFF9EE;
+  border: 2.5px solid #594B4B;
+  box-shadow: 0 3px 0 #594B4B;
+}
+
+.toon-btn {
+  border: 3px solid #594B4B;
+  box-shadow: 0 5px 0 #594B4B;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+
+.toon-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.toon-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #594B4B;
+}
+
+.toon-btn:focus-visible {
+  outline: 3px solid #FFC95C;
+  outline-offset: 2px;
+}
+
+.toon-btn-sm {
+  border: 2.5px solid #594B4B;
+  box-shadow: 0 3px 0 #594B4B;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toon-btn-sm:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #594B4B;
+}
+
+.toon-stroke-text {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px #594B4B;
+  text-shadow: 0 3px 0 #594B4B;
+}
+
+.toon-stroke-text-sm {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2.5px #594B4B;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes bouncePrompt {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+  }
+  50% {
+    transform: scale(1.07) rotate(1deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-bounce-prompt {
+  animation: bouncePrompt 0.48s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-bounce-prompt,
+  .animate-pop-in {
+    animation: none;
+  }
+}

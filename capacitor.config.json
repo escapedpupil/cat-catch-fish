@@ -1,0 +1,8 @@
+{
+  "appId": "com.meowfishing.battle",
+  "appName": "喵喵钓鱼赛",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
